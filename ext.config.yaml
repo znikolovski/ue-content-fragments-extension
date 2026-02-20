@@ -1,0 +1,22 @@
+operations:
+  view:
+    - type: web
+      impl: index.html
+actions: actions
+web: web-src
+runtimeManifest:
+  packages:
+    agentic-how-to-content-fragments:
+      license: Apache-2.0
+      actions:
+        get-fragment-references:
+          function: actions/get-fragment-references/index.js
+          web: 'yes'
+          runtime: nodejs:18
+        get-fragment-referrers:
+          function: actions/get-fragment-referrers/index.js
+          web: 'yes'
+          runtime: nodejs:18
+hooks:
+  pre-app-run: node node_modules/@adobe/uix-guest/scripts/generate-metadata.js
+  pre-app-build: node node_modules/@adobe/uix-guest/scripts/generate-metadata.js
